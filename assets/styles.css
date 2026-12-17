@@ -197,8 +197,8 @@ ul.ticks li::before { content: ""; position: absolute; left: 0; top: 5px; width:
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; }
 .faq summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 22px; font-weight: 700; color: var(--navy-800); position: relative; font-size: 1.04rem; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--gold-100); color: var(--gold-600); display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; transition: transform .2s; }
-.faq details[open] summary::after { content: "–"; }
+.faq summary::after { content: ""; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background-color: var(--gold-100); background-image: linear-gradient(var(--gold-600), var(--gold-600)), linear-gradient(var(--gold-600), var(--gold-600)); background-position: center; background-size: 12px 2px, 2px 12px; background-repeat: no-repeat; transition: transform .2s; }
+.faq details[open] summary::after { background-size: 12px 2px, 0 0; }
 .faq details > div { padding: 0 22px 20px; color: var(--muted); }
 
 /* Contact */
