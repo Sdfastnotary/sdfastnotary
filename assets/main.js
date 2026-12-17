@@ -9,6 +9,42 @@
 
   document.documentElement.classList.remove("no-js");
 
+  // External <use href="assets/icons.svg#..."> is blocked by browser CORS over file://.
+  // Inject the sprite inline on file:// so local previews render all button/UI icons.
+  if (location.protocol === "file:" && document.body && !document.getElementById("sd-inline-icons")) {
+    var wrap = document.createElement("div");
+    wrap.id = "sd-inline-icons";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    wrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' +
+      '<symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>' +
+      '<symbol id="sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>' +
+      '<symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>' +
+      '<symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>' +
+      '<symbol id="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5M3 12h18"/></symbol>' +
+      '<symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>' +
+      '<symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>' +
+      '<symbol id="file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>' +
+      '<symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>' +
+      '<symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>' +
+      '<symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>' +
+      '<symbol id="bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>' +
+      '<symbol id="hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M12 7v6M9 10h6M10 21v-4h4v4"/></symbol>' +
+      '<symbol id="building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></symbol>' +
+      '<symbol id="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>' +
+      '<symbol id="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>' +
+      '<symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>' +
+      '<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>' +
+      '<symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0b1f3a"/><circle cx="32" cy="32" r="24" fill="none" stroke="#f5a524" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M35 12L21 35h10l-3 17 15-24H33z" fill="#f5a524"/></symbol>' +
+      '</svg>';
+    document.body.insertBefore(wrap, document.body.firstChild);
+    document.querySelectorAll("use").forEach(function (u) {
+      var h = u.getAttribute("href") || u.getAttribute("xlink:href") || "";
+      var idx = h.indexOf("assets/icons.svg#");
+      if (idx !== -1) u.setAttribute("href", h.slice(idx + "assets/icons.svg".length));
+    });
+  }
+
   // Mobile menu
   var toggle = document.querySelector(".menu-toggle");
   var links = document.getElementById("nav-links");
@@ -18,7 +54,7 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
+      if (e.target.closest && e.target.closest("a")) {
         links.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
       }
@@ -56,6 +92,7 @@
     var svc = box.querySelector("[data-est='service']");
     var signers = box.querySelector("[data-est='signers']");
     var sigs = box.querySelector("[data-est='sigs']");
+    if (!svc || !signers || !sigs) return;
     var out = {};
     box.querySelectorAll("[data-est-out]").forEach(function (el) { out[el.getAttribute("data-est-out")] = el; });
 
@@ -77,19 +114,20 @@
         loan: "Loan signings are one flat rate per package, usually paid by title or escrow. Call for a quote."
       };
       if (type === "loan") {
-        out.label.textContent = "Loan signing package";
-        out.total.textContent = "Flat rate";
-        out.detail.textContent = "One price for the whole package, including printing on request";
+        if (out.label) out.label.textContent = "Loan signing package";
+        if (out.total) out.total.textContent = "Flat rate";
+        if (out.detail) out.detail.textContent = "One price for the whole package, including printing on request";
       } else {
-        out.label.textContent = "Estimated notary fees";
-        out.total.textContent = money(total);
-        out.detail.textContent = detail;
+        if (out.label) out.label.textContent = "Estimated notary fees";
+        if (out.total) out.total.textContent = money(total);
+        if (out.detail) out.detail.textContent = detail;
       }
-      out.note.textContent = notes[type] || notes.mobile;
+      if (out.note) out.note.textContent = notes[type] || notes.mobile;
     }
     box.querySelectorAll("[data-step]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var input = box.querySelector("[data-est='" + btn.getAttribute("data-for") + "']");
+        if (!input) return;
         input.value = Math.min(50, Math.max(1, val(input) + parseInt(btn.getAttribute("data-step"), 10)));
         update();
       });
@@ -127,10 +165,11 @@
         notes: clean(form.elements["notes"] && form.elements["notes"].value)
       };
 
-      if (FORM_ENDPOINT) {
+      var endpoint = FORM_ENDPOINT || (form.getAttribute("action") || "").trim();
+      if (endpoint) {
         var btn = form.querySelector("button[type='submit']");
         if (btn) btn.disabled = true;
-        fetch(FORM_ENDPOINT, {
+        fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(data)
@@ -149,12 +188,12 @@
         (data.location ? ". Location: " + data.location : "") +
         (data.when ? ". When: " + data.when : "") +
         (data.notes ? ". Notes: " + data.notes : "");
-      var sep = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
-      window.location.href = "sms:" + PHONE + sep + "body=" + encodeURIComponent(body);
       if (status) {
         status.textContent = "Opening your messages app. If nothing happens, call or text (858) 859-1779.";
         status.classList.add("ok");
       }
+      var sep = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
+      window.location.href = "sms:" + PHONE + sep + "body=" + encodeURIComponent(body);
     });
   });
 })();
