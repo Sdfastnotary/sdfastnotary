@@ -146,19 +146,39 @@
 
   document.querySelectorAll("form.booking-form").forEach(function (form) {
     var status = form.querySelector(".form-status");
+    var isSubmitting = false;
+    var nameEl = form.elements["name"];
+    var phoneEl = form.elements["phone"];
+
+    if (nameEl) {
+      nameEl.addEventListener("input", function () { nameEl.setCustomValidity(""); });
+    }
+    if (phoneEl) {
+      phoneEl.addEventListener("input", function () { phoneEl.setCustomValidity(""); });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (isSubmitting) return;
       if (status) { status.textContent = ""; status.className = "form-status"; }
 
       // Honeypot: bots fill hidden fields, people don't
       var hp = form.querySelector("input[name='company_website']");
       if (hp && hp.value) return;
 
+      if (nameEl) {
+        nameEl.setCustomValidity(clean(nameEl.value) ? "" : "Please enter your name.");
+      }
+      if (phoneEl) {
+        var digits = clean(phoneEl.value).replace(/\D/g, "");
+        phoneEl.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? "" : "Please enter a valid 10-digit phone number.");
+      }
+
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
       var data = {
-        name: clean(form.elements["name"] && form.elements["name"].value),
-        phone: clean(form.elements["phone"] && form.elements["phone"].value),
+        name: clean(nameEl && nameEl.value),
+        phone: clean(phoneEl && phoneEl.value),
         service: clean(form.elements["service"] && form.elements["service"].value),
         location: clean(form.elements["location"] && form.elements["location"].value),
         when: clean(form.elements["when"] && form.elements["when"].value),
@@ -166,20 +186,33 @@
       };
 
       var endpoint = FORM_ENDPOINT || (form.getAttribute("action") || "").trim();
-      if (endpoint) {
+      if (endpoint && (/^https:\/\//i.test(endpoint) || endpoint.charAt(0) === "/")) {
+        isSubmitting = true;
         var btn = form.querySelector("button[type='submit']");
         if (btn) btn.disabled = true;
+        form.setAttribute("aria-busy", "true");
+        if (status) { status.textContent = "Sending your request\u2026"; }
+
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
         fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data)
+          body: JSON.stringify(data),
+          signal: controller ? controller.signal : undefined
         }).then(function (r) {
-          if (!r.ok) throw new Error("bad status");
+          if (!r.ok) throw new Error("request failed");
           form.reset();
           if (status) { status.textContent = "Thanks! We'll call or text you shortly to confirm."; status.classList.add("ok"); }
         }).catch(function () {
           if (status) { status.textContent = "Sorry, that didn't go through. Please call or text (858) 859-1779."; status.classList.add("err"); }
-        }).finally(function () { if (btn) btn.disabled = false; });
+        }).finally(function () {
+          if (timer) clearTimeout(timer);
+          isSubmitting = false;
+          form.removeAttribute("aria-busy");
+          if (btn) btn.disabled = false;
+        });
         return;
       }
 
