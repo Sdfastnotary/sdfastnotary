@@ -20,7 +20,15 @@ A static site with no build step. Upload the contents of this folder to the web 
 | `.htaccess` / `_headers` / `vercel.json` | Security headers + HTTPS for Apache / Netlify-Cloudflare / Vercel |
 | `.well-known/security.txt` | Security contact |
 
-Booking buttons go to https://calendly.com/notaryservicesigning. The quick-request form opens a pre-filled text by default; set `FORM_ENDPOINT` in `assets/main.js` (for example a Formspree URL) to receive requests by email.
+Booking buttons go to https://calendly.com/notaryservicesigning. The quick-request form in `index.html` has `action="https://formspree.io/f/YOUR_FORM_ID" method="POST"`. Replace `YOUR_FORM_ID` with your real Formspree (or other backend) endpoint URL to enable verified backend delivery. While the placeholder remains, `assets/main.js` safely falls back to opening a pre-filled text message instead.
+
+## Security headers & hosting limits
+All 72 HTML pages include `<meta name="referrer" content="strict-origin-when-cross-origin">` and an enforcing `<meta http-equiv="Content-Security-Policy">`.
+
+However, **GitHub Pages does not support custom HTTP response headers** and ignores `_headers` and `vercel.json` (so live responses only include GitHub's `Strict-Transport-Security`). To emit `Content-Security-Policy` (with `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and full HSTS (`includeSubDomains; preload`) as real HTTP headers:
+- **Cloudflare Proxy + Transform Rules** in front of GitHub Pages, or
+- **Cloudflare Pages / Netlify** (uses `_headers` automatically), or
+- **Vercel** (uses `vercel.json` automatically).
 
 ## Google reviews
 The homepage shows the Google rating (5.0, 276+ reviews, Oct 2026) for the "Notary Public - Pragya Sharma" Google listing, with buttons linking to it (`https://maps.google.com/?cid=4287846694361830860`). Update the count in `index.html`, the page template top bar, and `llms.txt` as reviews grow.

@@ -17,6 +17,7 @@
   <meta name="theme-color" content="#0b1f3a">
   <meta name="format-detection" content="telephone=yes">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com; connect-src 'self' https://formspree.io https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'; upgrade-insecure-requests">
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website">
@@ -191,7 +192,8 @@
           <p class="sub">Pick a time that works for you. It takes about a minute.</p>
           <a class="btn btn-gold btn-block" href="https://calendly.com/notaryservicesigning" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Book Online Now</a>
           <p class="or"><span>or send us a quick request</span></p>
-          <form class="booking-form">
+          <!-- Replace YOUR_FORM_ID with your real Formspree (or backend) endpoint URL to enable email delivery -->
+          <form class="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" accept-charset="UTF-8">
             <div class="form-grid">
               <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
               <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9()+\-\s.]{10,20}" maxlength="20"></div>

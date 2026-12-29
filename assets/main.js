@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  // Set FORM_ENDPOINT to a form backend (e.g. "https://formspree.io/f/xxxxxx") to receive
-  // booking requests by email. Left empty, the form opens a pre-filled text message instead.
+  // Booking requests POST to FORM_ENDPOINT if set, otherwise to the form's `action` attribute.
+  // While empty or still using a placeholder (e.g. YOUR_FORM_ID), the form opens a pre-filled text message instead.
   var FORM_ENDPOINT = "";
   var PHONE = "+18588591779";
 
@@ -186,7 +186,8 @@
       };
 
       var endpoint = FORM_ENDPOINT || (form.getAttribute("action") || "").trim();
-      if (endpoint && (/^https:\/\//i.test(endpoint) || endpoint.charAt(0) === "/")) {
+      var isPlaceholder = /YOUR_FORM_ID|REPLACE_WITH_/i.test(endpoint);
+      if (endpoint && !isPlaceholder && (/^https:\/\//i.test(endpoint) || endpoint.charAt(0) === "/")) {
         isSubmitting = true;
         var btn = form.querySelector("button[type='submit']");
         if (btn) btn.disabled = true;
